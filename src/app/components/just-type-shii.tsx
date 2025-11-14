@@ -20,7 +20,7 @@ export default function JustTypeShii() {
     const [isDark, setIsDark] = useState(true)
     const [textColor, setTextColor] = useState("#ffffff")
     const [backgroundColor, setBackgroundColorState] = useState("#ffffff")
-    
+
     const setBackgroundColor = (color: string) => {
         setBackgroundColorState(color)
     }
@@ -39,7 +39,7 @@ export default function JustTypeShii() {
         color: "#000000",
         opacity: 0.5
     });
-   
+
 
     const inputRef = useRef<HTMLTextAreaElement>(null) as React.RefObject<HTMLTextAreaElement>
     const [toastMsg, setToastMsg] = useState<string | null>(null)
@@ -154,9 +154,11 @@ export default function JustTypeShii() {
                 e.preventDefault(); increaseFontSize();
             } else if ((e.ctrlKey || e.metaKey) && (e.key === "-")) {
                 e.preventDefault(); decreaseFontSize();
-            } else if (e.key.toLowerCase() === 't') {
+            } else if (e.altKey && e.key.toLowerCase() === 't') {
+                e.preventDefault()
                 toggleTheme()
-            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') {
+            }
+            else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') {
                 e.preventDefault();
                 copyShareLink()
             }
@@ -198,7 +200,7 @@ export default function JustTypeShii() {
                 onMouseMove={handleMouseMove}
             >
                 {/* so bro @Star_Knight12 you just casually forgot to import <ToastMsg />. And here we are, with Vercel bot throwing a tantrum in the deployment logs. DW fixed it! */}
-                <ToastMsg /> 
+                <ToastMsg />
 
                 <div className="screenshot-exclude">
                     <ShortcutButton isDark={isDark} showControls={showControls} />
@@ -210,7 +212,7 @@ export default function JustTypeShii() {
 
                 <div className="screenshot-exclude">
                     <ThemeToggle showControls={showControls} isDark={isDark} toggleTheme={toggleTheme} />
-                    
+
                 </div>
 
                 <div
@@ -266,9 +268,9 @@ export default function JustTypeShii() {
                         onOpen={() => { }}
                         isDark={isDark}
                     />
-                    
+
                     {/* Text Shadow Section */}
-                    <TextShadowPicker 
+                    <TextShadowPicker
                         value={textShadow}
                         onChange={setTextShadow}
                         isDark={isDark}

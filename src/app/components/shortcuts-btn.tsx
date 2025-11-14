@@ -36,7 +36,7 @@ export function ShortcutButton({ showControls, isDark }: ShortcutProps) {
                     action: "Decrease font size", keys: ["Ctrl/Cmd", "-"]
                 },
                 {
-                    action: "Toggle theme", keys: ["T"]
+                    action: "Toggle theme", keys: ["Alt", "+", "T"]
                 }
             ]
         },
